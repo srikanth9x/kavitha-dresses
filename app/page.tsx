@@ -1,7 +1,8 @@
-import Navbar from "@/components/Navbar";
+import StoreFront from "@/components/StoreFront";
 
-export default function Home() {
+export default function HomePage() {
 return (
-  <Navbar />
+  <StoreFront />
+
 );
 }

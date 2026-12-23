@@ -6,7 +6,7 @@ export default function Navbar() {
         <header className="sticky top-0 z-40 border-b border-surface bg-background">
             <nav className="flex justify-between items-center h-16 mx-auto max-w-6xl px-4">
 
-                <Link href="/" className="text-xl font-bold tracking-wide">
+                <Link href="/" className="text-2xl font-bold tracking-wide">
                     Kavitha Dresses
                 </Link>
 

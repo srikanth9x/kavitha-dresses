@@ -10,17 +10,53 @@ export type Product = {
     inStock: boolean;
 };
 
+
 export const products: Product[] = [
     {
-        id: '1',
-        name: 'Turtle Neck',
-        description: 'A turtle neck t-shirt',
-        price: 499,
-        category: 'top',
-        sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        id: 't1',
+        name: 'Cotton Casual Top',
+        description: 'Comfortable evryday cotton top.',
+        price: 599,
+        category: 'tops',
+        sizes: ['S', 'M', 'L'],
         colors: ['Black', 'White'],
-        image: '/images/turtle-neck.jpg',
+        image: '/products/tops/coral-red-top.jpg',
         inStock: true,
+    },
 
+    {
+        id: "l1",
+        name: "Classic Leggings",
+        description: "Stretchable everyday leggings.",
+        price: 399,
+        category: "leggings",
+        sizes: ["M", "L", "XL"],
+        colors: ["Black", "Blue"],
+        image: "/products/leggings/classic-leggings.jpg",
+        inStock: true,
+    },
+
+    {
+        id: "c1",
+        name: "Printed Chunni",
+        description: "Lightweight printed chunni.",
+        price: 299,
+        category: "chunnis",
+        sizes: ["Free Size"],
+        colors: ["Pink", "Yellow"],
+        image: "/products/chunnis/multicolor-bandhani-chunni.jpg",
+        inStock: true,
+    },
+
+    {
+        id: "t2",
+        name: "Floral Top",
+        description: "Floral print casual top.",
+        price: 699,
+        category: "tops",
+        sizes: ["S", "M", "L", "XL"],
+        colors: ["Pink", "Green"],
+        image: "/products/tops/blue-floral-top.jpg",
+        inStock: false,
     },
 ];
