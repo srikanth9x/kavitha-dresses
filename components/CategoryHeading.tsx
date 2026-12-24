@@ -18,7 +18,7 @@ export default function CategoryHeading({
             {headings.map((category) => (
                 <h2 
                     key={category.id} 
-                    className="text-xl font-semibold text-foreground">
+                    className="text-3xl font-semibold text-foreground">
                         {category.name}
                 </h2>
             ))}

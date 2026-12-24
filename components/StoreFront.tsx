@@ -4,16 +4,18 @@ import { useState } from "react";
 
 import CategoryFilter from "./CategoryFilter";
 import CategoryHeading from "./CategoryHeading";
+import ProductGrid from "./ProductGrid";
 
 export default function StoreFront() {
     const [activeCategory, setActiveCategory] = useState("all");
-    return(
+    return (
         <main>
-            <CategoryFilter 
+            <CategoryFilter
                 activeCategory={activeCategory}
                 onCategoryChange={setActiveCategory}
             />
-            <CategoryHeading activeCategory={activeCategory} />
+
+            <ProductGrid activeCategory={activeCategory} />
         </main>
     );
 }
