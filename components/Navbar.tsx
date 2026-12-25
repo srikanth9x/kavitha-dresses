@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { Heart, ShoppingBag, ProfileCircle } from "iconoir-react";
-import { useCart } from "./CartProvider";
+import { useBag } from "./BagProvider";
 import { useWishlist } from "./WishlistProvider";
 
 export default function Navbar() {
-    const { totalItems } = useCart();
+    const { totalItems } = useBag();
     const { wishlist } = useWishlist();
     return (
         <header className="sticky top-0 z-40 border-b border-surface bg-background">

@@ -3,21 +3,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Minus, Plus, Trash, ShoppingBag } from "iconoir-react";
-import { useCart } from "@/components/CartProvider";
+import { useBag } from "@/components/BagProvider";
 
 export default function BagPage() {
     const {
-        cart,
+        bag,
         totalItems,
         totalPrice,
-        removeFromCart,
+        removeFromBag,
         updateQuantity,
-    } = useCart();
+    } = useBag();
 
     const formatPrice = (price: number) =>
         `₹${price.toLocaleString("en-IN")}`;
 
-    if (cart.length === 0) {
+    if (bag.length === 0) {
         return (
             <main className="flex flex-1 flex-col items-center justify-center bg-background px-6 py-24 text-center">
                 <div className="mb-6 rounded-full bg-surface/60 p-6">
@@ -48,10 +48,10 @@ export default function BagPage() {
             <div className="mx-auto max-w-7xl">
 
                 <div className="md:border-b border-surface pb-4 sm:mb-10">
-                   
+
 
                     <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                       Your Shopping Bag
+                        Your Shopping Bag
                     </h1>
 
                     <p className="mt-2 text-sm text-muted">
@@ -70,7 +70,7 @@ export default function BagPage() {
                         </div>
 
                         <div className="divide-y divide-surface">
-                            {cart.map((item) => (
+                            {bag.map((item) => (
                                 <article
                                     key={`${item.id}-${item.size}-${item.color}`}
                                     className="grid grid-cols-1 gap-5 py-6 sm:grid-cols-[minmax(0,1fr)_140px_120px] sm:items-center sm:gap-6 sm:px-2"
@@ -113,7 +113,7 @@ export default function BagPage() {
                                             <button
                                                 type="button"
                                                 onClick={() =>
-                                                    removeFromCart(
+                                                    removeFromBag(
                                                         item.id,
                                                         item.size,
                                                         item.color

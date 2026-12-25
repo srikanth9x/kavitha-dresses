@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Product } from "@/data/products";
 import { ShoppingBag, Heart } from "iconoir-react";
-import { useCart } from "./CartProvider";
+import { useBag } from "./BagProvider";
 import { useWishlist } from "./WishlistProvider";
 
 type ProductDetailsProps = {
@@ -22,7 +22,7 @@ export default function ProductDetails({
         product.colors[0] ?? ""
     );
 
-    const { addToCart } = useCart();
+    const { addToBag } = useBag();
 
     const { addToWishlist, removeFromWishlist, isWishlisted } = useWishlist();
 
@@ -119,7 +119,7 @@ export default function ProductDetails({
                         disabled={!product.inStock}
                         className="flex item-center justify-center gap-3 w-full rounded-full bg-accent border-accent px-6 py-4 font-medium text-background disabled:opacity-50 transition-all duration-200 active:scale-95 cursor-pointer"
                         onClick={() =>
-                            addToCart({
+                            addToBag({
                                 id: product.id,
                                 name: product.name,
                                 price: product.price,
