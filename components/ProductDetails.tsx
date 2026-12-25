@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import type { Product } from "@/data/products";
 import { ShoppingBag, Heart } from "iconoir-react";
+import { useCart } from "./CartProvider";
+import { useWishlist } from "./WishlistProvider";
 
 type ProductDetailsProps = {
     product: Product;
@@ -19,6 +21,27 @@ export default function ProductDetails({
     const [selectedColor, setSelectedColor] = useState(
         product.colors[0] ?? ""
     );
+
+    const { addToCart } = useCart();
+
+    const { addToWishlist, removeFromWishlist, isWishlisted } = useWishlist();
+
+    const wishlisted = isWishlisted(product.id);
+
+    function toggleWishlist() {
+        if (wishlisted) {
+            removeFromWishlist(product.id);
+        } else {
+            addToWishlist({
+                id: product.id,
+                name: product.name,
+                description: product.description,
+                price: product.price,
+                image: product.image,
+                category: product.category,
+            });
+        }
+    }
 
     return (
         <main className="grid md:mx-auto max-w-7xl grid-cols-1 gap-8 px-4 py-8 md:grid-cols-2 md:gap-12 md:px-8">
@@ -59,7 +82,7 @@ export default function ProductDetails({
                                 key={color}
                                 type="button"
                                 onClick={() => setSelectedColor(color)}
-                                className={`rounded-full border px-4 py-2 text-sm ${selectedColor === color
+                                className={`rounded-full border px-4 py-2 text-sm cursor-pointer ${selectedColor === color
                                     ? "border-foreground bg-foreground text-background"
                                     : "border-surface text-foreground"
                                     }`}
@@ -79,7 +102,7 @@ export default function ProductDetails({
                                 key={size}
                                 type="button"
                                 onClick={() => setSelectedSize(size)}
-                                className={`rounded-full border px-4 py-3 text-sm ${selectedSize === size
+                                className={`rounded-full border px-4 py-3 text-sm cursor-pointer ${selectedSize === size
                                     ? "border-foreground bg-foreground text-background"
                                     : "border-surface text-foreground"
                                     }`}
@@ -94,7 +117,18 @@ export default function ProductDetails({
                     <button
                         type="button"
                         disabled={!product.inStock}
-                        className="flex item-center justify-center gap-3 w-full rounded-full bg-accent px-6 py-4 font-medium text-background disabled:opacity-50"
+                        className="flex item-center justify-center gap-3 w-full rounded-full bg-accent border-accent px-6 py-4 font-medium text-background disabled:opacity-50 transition-all duration-200 active:scale-95 cursor-pointer"
+                        onClick={() =>
+                            addToCart({
+                                id: product.id,
+                                name: product.name,
+                                price: product.price,
+                                image: product.image,
+                                color: selectedColor,
+                                size: selectedSize,
+                                quantity: 1,
+                            })
+                        }
                     >
                         <ShoppingBag width={24} height={24} strokeWidth={1.8} />
                         <span className="whitespace-nowrap text-lg">
@@ -105,11 +139,16 @@ export default function ProductDetails({
 
                     <button
                         type="button"
-                        className="flex items-center justify-center gap-3 w-full rounded-full border border-foreground px-6 py-4 font-medium text-foreground"
+                        onClick={toggleWishlist}
+                        className={`flex items-center justify-center gap-3 w-full rounded-full border px-6 py-4 font-medium transition-all duration-200 active:scale-95 cursor-pointer 
+                            ${wishlisted
+                                ? "border-muted bg-muted text-background"
+                                : "border-foreground text-foreground"
+                            }`}
                     >
                         <Heart width={24} height={24} strokeWidth={1.8} />
                         <span className="whitespace-nowrap text-lg">
-                            Add to Wishlist
+                            {wishlisted ? "Added to Wishlist" : "Add to Wishlist"}
                         </span>
 
                     </button>
